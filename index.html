@@ -354,9 +354,9 @@
 
       <div id="tab-settings" class="admin-tab-content hidden space-y-6">
         <div class="rounded-2xl border border-zinc-800 bg-[#16161b] p-5 space-y-4">
-          <h4 class="text-sm font-extrabold text-white">رابط المزامنة المشترك للأجهزة الأخرى (Web App / Drive)</h4>
+          <h4 class="text-sm font-extrabold text-white">رابط المزامنة المشترك للأجهزة الأخرى (Web App / Drive / Google Sheets)</h4>
           <p class="text-xs leading-relaxed text-zinc-400">
-            رابط <code class="text-red-400">/exec</code> الخاص بـ Google Apps Script لاستقبال الطلبات عبر <code class="text-zinc-200">POST</code> وحفظها في <code class="text-zinc-200">tuco_kicks_state.json</code> داخل Google Drive.
+            ضع هنا رابط <code class="text-red-400">/exec</code> الخاص بـ Google Apps Script لاستقبال الطلبات عبر <code class="text-zinc-200">POST</code> وحفظها في <code class="text-zinc-200">tuco_kicks_state.json</code> داخل Google Drive وفي جدول Google Sheets.
           </p>
           <input
             id="syncEndpointInput"
@@ -649,12 +649,32 @@
     async function pushOrderToCloud(order) {
       const endpoint = getSyncEndpoint();
       if (!endpoint) return { sent: false, reason: "no_endpoint" };
+      const itemsSummary = Array.isArray(order.items)
+        ? order.items.map((i) => `${i.name} (مقاس ${i.size} × ${i.qty})`).join(" | ")
+        : "";
+      const payloadObj = {
+        action: "create_order",
+        order,
+        row: [
+          order.id || "",
+          order.createdAt || new Date().toISOString(),
+          order.customerName || "",
+          order.customerPhone || "",
+          order.wilaya || "",
+          order.address || "",
+          itemsSummary,
+          order.deliveryLabel || "التوصيل مجاني",
+          order.total || 0,
+          order.note || ""
+        ]
+      };
+
       try {
         await fetch(endpoint, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "create_order", order })
+          body: JSON.stringify(payloadObj)
         });
         return { sent: true, endpoint };
       } catch (err) {
@@ -763,7 +783,7 @@
           الولاية: <strong>${order.wilaya}</strong> • المجموع: <strong>${formatDzd(order.total)}</strong>
         </div>
         <div class="mt-1 text-xs text-emerald-200/80">
-          ${syncResult.sent ? "تم إرسال الطلب إلى السحابة (Google Drive) وحفظه محلياً." : "تم حفظ الطلب محلياً على هذا الجهاز."}
+          ${syncResult.sent ? "تم إرسال الطلب إلى Google Drive وجدول Google Sheets وحفظه محلياً." : "تم حفظ الطلب محلياً على هذا الجهاز."}
         </div>
       `;
     });
@@ -924,7 +944,7 @@
       statusEl.textContent = "جاري جلب الطلبات من الأجهزة الأخرى...";
       const result = await pullOrdersFromCloud();
       if (!result.ok) {
-        statusEl.innerHTML = `<span class="text-red-400 font-bold">تعذر الجلب التلقائي:</span> ${result.error}. يمكنك فتح رابط /exec مباشرة أو استيراد ملف tuco_kicks_state.json.`;
+        statusEl.innerHTML = `<span class="text-red-400 font-bold">تعذر الجلب التلقائي:</span> ${result.error}. يمكنك مراجعة الطلبات مباشرة في Google Sheets أو استيراد ملف tuco_kicks_state.json.`;
         return;
       }
 
