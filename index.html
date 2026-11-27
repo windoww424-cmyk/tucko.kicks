@@ -3,86 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>tuco.kicks | التوصيل مجاني عبر 69 ولاية</title>
+  <title>tuco.kicks | توصيل مجاني إلى 69 ولاية</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-          },
-          colors: {
-            void: '#070709',
-            panel: '#101014',
-            panel2: '#17171d',
-            crimson: '#dc2626',
-            rosebrand: '#e11d48',
-          },
-        },
-      },
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    * { font-family: 'Cairo', sans-serif; }
     body {
-      background-color: #070709;
-      color: #f8fafc;
-      font-family: 'Cairo', sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
     }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    .crimson-glow {
+      box-shadow: 0 10px 30px -10px rgba(220, 38, 38, 0.45);
     }
-    ::-webkit-scrollbar-track {
-      background: #0b0b0e;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272f;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #dc2626;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #111114; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
   </style>
 </head>
-<body class="min-h-screen bg-void text-slate-50 antialiased selection:bg-crimson selection:text-white">
+<body class="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-red-600 selection:text-white">
 
-  <!-- الشريط العلوي مع شعار UCO + T + نجمة سوداء ودخول سري (5 نقرات) -->
-  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-void/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+  <header class="sticky top-0 z-40 border-b border-zinc-800/90 bg-[#0d0d10]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
       <div class="flex items-center gap-3">
-        <!-- شعار SVG مستوحى من اللوغو: دائرة حمراء، UCO في الأعلى، حرف T كبير، ونجمة سوداء -->
-        <button id="secret-logo-trigger" type="button" onclick="handleSecretLogoClick()" title="tuco.kicks"
-          aria-label="شعار tuco.kicks"
-          class="group relative h-12 w-12 shrink-0 rounded-full shadow-lg shadow-crimson/35 transition active:scale-95 focus:outline-none">
-          <svg class="h-12 w-12 rounded-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="tucoCrimsonGrad" cx="42%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#f43f5e" />
-                <stop offset="55%" stop-color="#dc2626" />
-                <stop offset="100%" stop-color="#991b1b" />
-              </radialGradient>
-            </defs>
-            <circle cx="60" cy="60" r="58" fill="url(#tucoCrimsonGrad)" />
-            <path d="M18 32 Q42 22 64 38 T102 30" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="3" />
-            <path d="M15 76 Q46 64 74 84 T106 72" fill="none" stroke="#070709" stroke-opacity="0.16" stroke-width="3.5" />
-            <text x="60" y="39" text-anchor="middle" fill="#ffffff"
-              font-family="Comic Sans MS, Chalkboard SE, Cairo, sans-serif"
-              font-size="23" font-weight="900" letter-spacing="1.5">UCO</text>
-            <path d="M25 46 H95 L98 58 H93 L89 52 H67 V96 L75 98 V101 H45 V98 L53 96 V52 H31 L27 58 H22 L25 46 Z"
-              fill="#ffffff" />
-            <polygon points="60,41 64.6,51.2 75.8,52.3 67.2,59.7 69.8,70.7 60,64.8 50.2,70.7 52.8,59.7 44.2,52.3 55.4,51.2"
-              fill="#070709" />
-          </svg>
+        <button
+          id="brandLogoBtn"
+          type="button"
+          title="tuco.kicks"
+          class="group flex h-12 w-12 items-center justify-center rounded-2xl border border-red-600/40 bg-gradient-to-br from-red-600/25 to-zinc-900 text-white transition active:scale-95"
+        >
+          <span class="text-sm font-black tracking-tight text-red-400 group-hover:text-white">TUKO</span>
         </button>
-
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-lg font-black tracking-tight text-white">tuco.kicks</span>
-            <span class="rounded-md border border-crimson/45 bg-crimson/15 px-2 py-0.5 text-[10px] font-extrabold text-rose-200">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-lg font-extrabold tracking-wide text-white">tuco.kicks</span>
+            <span class="rounded-full border border-red-500/30 bg-red-600/15 px-2.5 py-0.5 text-xs font-bold text-red-400">
               التوصيل مجاني
             </span>
           </div>
@@ -90,1152 +48,1033 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="toggleCartDrawer(true)"
-          class="rounded-xl bg-crimson px-4 py-2 text-xs font-black text-white shadow-md shadow-crimson/30 hover:bg-rosebrand transition">
-          السلة • <span id="cart-count">0</span>
-        </button>
-      </div>
+      <button
+        id="openCartBtn"
+        type="button"
+        class="flex items-center gap-2 rounded-2xl bg-red-600 px-4 py-2.5 text-sm font-extrabold text-white crimson-glow transition hover:bg-red-500 active:scale-95"
+      >
+        <span>السلة</span>
+        <span id="cartCountBadge" class="rounded-full bg-black/35 px-2 py-0.5 text-xs font-black">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- شريط إشعار منبثق -->
-  <div id="toast-notification"
-    class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-2xl border border-crimson/45 bg-panel px-4 py-3 text-xs font-bold text-white shadow-2xl">
-  </div>
-
-  <!-- قسم البطل -->
-  <section id="hero-section" class="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6">
-    <div class="relative overflow-hidden rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-panel2 via-panel to-void p-6 sm:p-10">
-      <div class="max-w-3xl space-y-4">
-        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-crimson/40 bg-zinc-900/90 px-3.5 py-1.5 text-xs font-bold text-white">
-          <svg class="h-4 w-4 text-crimson" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <polygon points="12,2 15,8.5 22,9.3 16.8,14 18.4,21 12,17.3 5.6,21 7.2,14 2,9.3 9,8.5" />
-          </svg>
-          <span>tuco.kicks</span>
-          <span class="text-zinc-600">•</span>
-          <span class="font-extrabold text-rose-300">التوصيل مجاني إلى 69 ولاية</span>
+  <section class="mx-auto max-w-6xl px-4 pt-6 pb-8">
+    <div class="relative overflow-hidden rounded-3xl border border-zinc-800 bg-gradient-to-br from-[#16161a] via-[#111114] to-[#1b0b0d] p-6 sm:p-10">
+      <div class="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-red-600/15 blur-3xl"></div>
+      <div class="relative z-10 max-w-2xl space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-red-500/30 bg-red-950/40 px-3.5 py-1 text-xs font-bold text-red-300">
+          <span>★</span>
+          <span>tuco.kicks • التوصيل مجاني إلى 69 ولاية</span>
         </div>
 
         <h1 class="text-3xl font-black leading-tight text-white sm:text-5xl">
-          أقوى أحذية الستريت وير مع <span class="text-crimson">التوصيل مجاني</span> لـ 69 ولاية
+          أقوى أحذية الستريت وير مع <span class="text-red-500">التوصيل مجاني</span> لـ 69 ولاية
         </h1>
 
         <p class="text-sm leading-relaxed text-zinc-300 sm:text-base">
-          اختر موديلك ومقاسك، وحدد ولايتك من بين 69 ولاية لتصلك الطلبية مع <strong class="font-extrabold text-white underline decoration-crimson decoration-2">التوصيل مجاني</strong> (0 د.ج شحن). تتيح لوحة الإدارة فحص مسار حفظ الطلبات، إخفاء الطلبات المؤرشفة، ومزامنتها عبر الأجهزة.
+          اختر موديلك ومقاسك، وحدد ولايتك من بين 69 ولاية لتصلك الطلبية مع <strong class="text-red-400">التوصيل مجاني (0 د.ج شحن)</strong> إلى باب منزلك أو نقطة الاستلام بكل سهولة وأمان.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="#catalog-section"
-            class="rounded-xl bg-crimson px-5 py-2.5 text-xs font-black text-white hover:bg-rosebrand transition sm:text-sm">
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href="#catalogSection"
+            class="rounded-2xl bg-red-600 px-6 py-3 text-sm font-extrabold text-white crimson-glow transition hover:bg-red-500"
+          >
             تصفح الأحذية الآن
           </a>
-          <span class="rounded-xl border border-crimson/40 bg-crimson/15 px-4 py-2.5 text-xs font-extrabold text-rose-200 sm:text-sm">
+          <div class="rounded-2xl border border-zinc-700/80 bg-zinc-900/80 px-4 py-3 text-xs font-bold text-zinc-200">
             ★ التوصيل مجاني • 69 ولاية
-          </span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- البحث والتصفية والكتالوج -->
-  <main id="catalog-section" class="mx-auto max-w-7xl px-4 py-6 pb-20 sm:px-6">
+  <main id="catalogSection" class="mx-auto max-w-6xl px-4 pb-16">
     <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h2 class="text-xl font-black text-white sm:text-2xl">الموديلات المتوفرة</h2>
-        <p id="catalog-summary" class="text-xs text-zinc-400"></p>
+        <h2 class="text-xl font-extrabold text-white sm:text-2xl">الموديلات المتوفرة</h2>
+        <p id="catalogMeta" class="text-xs text-zinc-400">التوصيل مجاني عبر 69 ولاية</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <input id="search-shoes-input" type="search" oninput="renderStorefront()" placeholder="ابحث عن حذاء..."
-          class="w-full rounded-xl border border-zinc-800 bg-panel px-3.5 py-2 text-xs text-white placeholder-zinc-500 outline-none focus:border-crimson sm:w-56" />
-        <select id="filter-size-select" onchange="renderStorefront()"
-          class="rounded-xl border border-zinc-800 bg-panel px-3 py-2 text-xs font-bold text-zinc-200 outline-none focus:border-crimson">
+      <div class="flex flex-col gap-2.5 sm:flex-row">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="ابحث عن حذاء..."
+          class="w-full rounded-2xl border border-zinc-800 bg-[#141418] px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-red-500 focus:outline-none sm:w-64"
+        />
+        <select
+          id="sizeFilter"
+          class="rounded-2xl border border-zinc-800 bg-[#141418] px-4 py-2.5 text-sm font-bold text-zinc-200 focus:border-red-500 focus:outline-none"
+        >
           <option value="ALL">جميع المقاسات</option>
-          <option value="39">39</option>
-          <option value="40">40</option>
-          <option value="41">41</option>
-          <option value="42">42</option>
-          <option value="43">43</option>
-          <option value="44">44</option>
-          <option value="45">45</option>
+          <option value="40">مقاس 40</option>
+          <option value="41">مقاس 41</option>
+          <option value="42">مقاس 42</option>
+          <option value="43">مقاس 43</option>
+          <option value="44">مقاس 44</option>
+          <option value="45">مقاس 45</option>
         </select>
       </div>
     </div>
 
-    <div id="shoes-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <div id="productsGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
   </main>
 
-  <!-- درج السلة وإتمام الطلب (التوصيل مجاني عبر 69 ولاية) -->
-  <div id="cart-drawer" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-xs">
-    <div class="mr-auto flex h-full w-full max-w-md flex-col justify-between overflow-y-auto border-r border-zinc-800 bg-void p-5 sm:p-6">
-      <div>
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-zinc-800 bg-[#121216] p-5 sm:p-6">
+      <div class="mb-5 flex items-center justify-between border-b border-zinc-800 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">سلة الطلبات وإتمام الشراء</h3>
+          <p class="text-xs text-red-400 font-semibold">التوصيل مجاني إلى جميع الولايات الـ 69</p>
+        </div>
+        <button
+          id="closeCartBtn"
+          type="button"
+          class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-zinc-800"
+        >
+          إغلاق ✕
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="space-y-3 mb-6"></div>
+
+      <form id="checkoutForm" class="space-y-4 rounded-2xl border border-zinc-800/90 bg-[#17171c] p-4">
+        <h4 class="text-sm font-extrabold text-white">معلومات الزبون والتوصيل</h4>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <h3 class="text-base font-black text-white">سلة الطلبات</h3>
-            <p class="text-xs font-bold text-emerald-400">التوصيل مجاني • 69 ولاية</p>
+            <label class="mb-1 block text-xs font-bold text-zinc-300">الاسم الكامل *</label>
+            <input
+              id="customerName"
+              type="text"
+              required
+              placeholder="مثال: أمين بن علي"
+              class="w-full rounded-xl border border-zinc-700 bg-[#101014] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+            />
           </div>
-          <button type="button" onclick="toggleCartDrawer(false)"
-            class="rounded-xl border border-zinc-800 bg-panel px-3 py-1.5 text-xs font-bold text-zinc-300 hover:text-white">
-            إغلاق
-          </button>
+
+          <div>
+            <label class="mb-1 block text-xs font-bold text-zinc-300">رقم الهاتف *</label>
+            <input
+              id="customerPhone"
+              type="tel"
+              required
+              placeholder="0550 00 00 00"
+              class="w-full rounded-xl border border-zinc-700 bg-[#101014] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+            />
+          </div>
         </div>
 
-        <div id="cart-items-list" class="mt-4 space-y-3"></div>
-
-        <form id="order-checkout-form" onsubmit="submitOrder(event)" class="mt-6 space-y-3 border-t border-zinc-800 pt-5">
-          <h4 class="text-xs font-black uppercase tracking-wider text-crimson">بيانات الزبون والتوصيل</h4>
-
-          <input id="customer-name" type="text" required placeholder="الاسم الكامل"
-            class="w-full rounded-xl border border-zinc-800 bg-panel px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-crimson" />
-
-          <input id="customer-phone" type="tel" required placeholder="رقم الهاتف"
-            class="w-full rounded-xl border border-zinc-800 bg-panel px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-crimson" />
-
-          <select id="customer-province" required onchange="renderCartDrawer()"
-            class="w-full rounded-xl border border-zinc-800 bg-panel px-3.5 py-2.5 text-sm text-white outline-none focus:border-crimson"></select>
-
-          <input id="customer-address" type="text" required placeholder="البلدية / العنوان بالتفصيل"
-            class="w-full rounded-xl border border-zinc-800 bg-panel px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 outline-none focus:border-crimson" />
-
-          <div class="space-y-2 rounded-2xl border border-zinc-800 bg-panel p-3.5 text-xs">
-            <div class="flex justify-between text-zinc-400">
-              <span>مجموع الأحذية</span>
-              <span id="cart-subtotal-text" class="font-bold text-zinc-200">0 د.ج</span>
-            </div>
-            <div class="flex justify-between text-zinc-400">
-              <span>التوصيل (69 ولاية)</span>
-              <span class="font-extrabold text-emerald-400">التوصيل مجاني (0 د.ج)</span>
-            </div>
-            <div class="flex justify-between border-t border-zinc-800 pt-2 text-sm font-black text-white">
-              <span>المجموع النهائي</span>
-              <span id="cart-total-text" class="text-crimson">0 د.ج</span>
-            </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-zinc-300">الولاية (69 ولاية — توصيل مجاني) *</label>
+            <select
+              id="customerWilaya"
+              required
+              class="w-full rounded-xl border border-zinc-700 bg-[#101014] px-3.5 py-2.5 text-sm font-semibold text-white focus:border-red-500 focus:outline-none"
+            ></select>
           </div>
 
-          <button id="submit-order-btn" type="submit"
-            class="w-full rounded-xl bg-crimson py-3 text-sm font-black text-white hover:bg-rosebrand transition">
-            تأكيد الطلب • التوصيل مجاني
-          </button>
-        </form>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-zinc-300">البلدية / العنوان بالتفصيل *</label>
+            <input
+              id="customerAddress"
+              type="text"
+              required
+              placeholder="البلدية، الحي، أو نقطة الاستلام"
+              class="w-full rounded-xl border border-zinc-700 bg-[#101014] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+            />
+          </div>
+        </div>
 
-        <div id="order-confirmation-box" class="mt-4 hidden rounded-2xl border p-3.5 text-xs leading-relaxed"></div>
-      </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">ملاحظة إضافية (اختياري)</label>
+          <input
+            id="customerNote"
+            type="text"
+            placeholder="أي ملاحظة حول المقاس أو التوقيت..."
+            class="w-full rounded-xl border border-zinc-700 bg-[#101014] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+        </div>
+
+        <div class="space-y-2 rounded-2xl border border-zinc-800 bg-[#111115] p-3.5 text-sm">
+          <div class="flex items-center justify-between text-zinc-300">
+            <span>مجموع الأحذية</span>
+            <span id="subtotalDisplay" class="font-bold text-white">0 د.ج</span>
+          </div>
+          <div class="flex items-center justify-between text-emerald-400">
+            <span>التوصيل (69 ولاية)</span>
+            <span class="font-extrabold">التوصيل مجاني (0 د.ج)</span>
+          </div>
+          <div class="flex items-center justify-between border-t border-zinc-800 pt-2 text-base font-black text-white">
+            <span>المجموع النهائي</span>
+            <span id="totalDisplay" class="text-red-500">0 د.ج</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-red-600 py-3.5 text-sm font-black text-white crimson-glow transition hover:bg-red-500 active:scale-[0.99]"
+        >
+          تأكيد الطلب • التوصيل مجاني
+        </button>
+      </form>
+
+      <div id="orderConfirmationBox" class="mt-4 hidden rounded-2xl border border-emerald-500/40 bg-emerald-950/30 p-4 text-sm text-emerald-200"></div>
     </div>
   </div>
 
-  <!-- نافذة الأدمن المفرعة إلى 3 أقسام واضحة -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-xs">
-    <div class="my-8 w-full max-w-5xl rounded-3xl border border-zinc-800 bg-void p-5 sm:p-7">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
-        <div class="flex items-center gap-3">
-          <svg class="h-10 w-10 shrink-0 rounded-full" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="60" cy="60" r="58" fill="#dc2626" />
-            <text x="60" y="39" text-anchor="middle" fill="#ffffff" font-family="Comic Sans MS, Cairo, sans-serif" font-size="23" font-weight="900">UCO</text>
-            <path d="M25 46 H95 L98 58 H93 L89 52 H67 V96 L75 98 V101 H45 V98 L53 96 V52 H31 L27 58 H22 L25 46 Z" fill="#ffffff" />
-            <polygon points="60,41 64.6,51.2 75.8,52.3 67.2,59.7 69.8,70.7 60,64.8 50.2,70.7 52.8,59.7 44.2,52.3 55.4,51.2" fill="#070709" />
-          </svg>
-          <div>
-            <h3 class="text-lg font-black text-white">لوحة أدمن tuco.kicks</h3>
-            <p class="text-xs text-zinc-400">1. الطلبات والفحص • 2. إضافة الأحذية والصور والمقاسات • 3. تغيير PIN والإعدادات</p>
-          </div>
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl border border-zinc-800 bg-[#141418] p-6">
+      <h3 class="text-base font-extrabold text-white">دخول الإدارة</h3>
+      <p class="mt-1 text-xs text-zinc-400">أدخل رمز PIN للمتابعة.</p>
+      <form id="pinForm" class="mt-4 space-y-3">
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="8"
+          required
+          placeholder="••••"
+          class="w-full rounded-xl border border-zinc-700 bg-[#0e0e12] px-4 py-3 text-center text-lg font-black tracking-widest text-white focus:border-red-500 focus:outline-none"
+        />
+        <p id="pinError" class="hidden text-xs font-bold text-red-400">رمز PIN غير صحيح.</p>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 rounded-xl bg-red-600 py-2.5 text-sm font-extrabold text-white hover:bg-red-500">
+            دخول
+          </button>
+          <button id="cancelPinBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm font-bold text-zinc-300">
+            إلغاء
+          </button>
         </div>
-        <button type="button" onclick="closeAdminModal()"
-          class="rounded-xl border border-zinc-800 bg-panel px-3 py-1.5 text-xs font-bold text-zinc-300 hover:text-white">
-          إغلاق
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-5 backdrop-blur-sm">
+    <div class="max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-3xl border border-zinc-800 bg-[#111115] p-4 sm:p-6">
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">لوحة إدارة tuco.kicks</h3>
+          <p class="text-xs text-zinc-400">إدارة الطلبات، إخفاء/استعادة الطلبات، المنتجات، والمزامنة السحابية</p>
+        </div>
+        <button
+          id="closeAdminBtn"
+          type="button"
+          class="rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800"
+        >
+          خروج من اللوحة ✕
         </button>
       </div>
 
-      <!-- شاشة إدخال رمز PIN -->
-      <div id="admin-pin-gate" class="mx-auto max-w-xs space-y-3 py-10 text-center">
-        <p class="text-sm font-bold text-zinc-200">أدخل رمز PIN الخاص بالأدمن</p>
-        <p class="text-xs text-zinc-500">الرمز الافتراضي: <span id="active-pin-hint" class="font-bold text-rose-400">1234</span></p>
-        <input id="admin-pin-input" type="password" maxlength="16" placeholder="••••"
-          onkeydown="if(event.key==='Enter') verifyAdminPin()"
-          class="w-full rounded-xl border border-zinc-700 bg-panel px-4 py-2.5 text-center text-lg font-black tracking-widest text-white outline-none focus:border-crimson" />
-        <button type="button" onclick="verifyAdminPin()"
-          class="w-full rounded-xl bg-crimson py-2.5 text-sm font-black text-white hover:bg-rosebrand transition">
-          دخول اللوحة
+      <div class="mb-6 flex flex-wrap gap-2">
+        <button data-admin-tab="orders" class="admin-tab-btn rounded-xl bg-red-600 px-4 py-2 text-xs font-extrabold text-white">
+          1. الطلبات والفحص
         </button>
-        <p id="admin-pin-error" class="hidden text-xs font-bold text-red-400">رمز PIN غير صحيح</p>
+        <button data-admin-tab="products" class="admin-tab-btn rounded-xl border border-zinc-800 bg-[#18181d] px-4 py-2 text-xs font-bold text-zinc-300 hover:bg-zinc-800">
+          2. إدارة المنتجات
+        </button>
+        <button data-admin-tab="settings" class="admin-tab-btn rounded-xl border border-zinc-800 bg-[#18181d] px-4 py-2 text-xs font-bold text-zinc-300 hover:bg-zinc-800">
+          3. تغيير PIN والإعدادات
+        </button>
       </div>
 
-      <!-- لوحة الأدمن بعد التحقق -->
-      <div id="admin-dashboard-body" class="mt-5 hidden space-y-6">
-        <!-- أزرار الأقسام الثلاثة -->
-        <div class="grid grid-cols-1 gap-2 rounded-2xl border border-zinc-800 bg-panel p-2 sm:grid-cols-3">
-          <button type="button" id="admin-tab-orders" onclick="setAdminSection('orders')"
-            class="rounded-xl bg-crimson px-4 py-2.5 text-xs font-black text-white transition">
-            1. الطلبات والفحص
-          </button>
-          <button type="button" id="admin-tab-shoes" onclick="setAdminSection('shoes')"
-            class="rounded-xl px-4 py-2.5 text-xs font-bold text-zinc-300 hover:text-white transition">
-            2. إضافة الأحذية والصور والمقاسات
-          </button>
-          <button type="button" id="admin-tab-security" onclick="setAdminSection('security')"
-            class="rounded-xl px-4 py-2.5 text-xs font-bold text-zinc-300 hover:text-white transition">
-            3. تغيير PIN والإعدادات
-          </button>
+      <div id="tab-orders" class="admin-tab-content space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#16161b] p-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="syncPullBtn" type="button" class="rounded-xl bg-red-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-red-500">
+              جلب طلبات الأجهزة الأخرى
+            </button>
+            <button id="inspectPipelineBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800">
+              فحص المسار الآن
+            </button>
+            <button id="toggleHiddenOrdersBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800">
+              إظهار الطلبات المخفية
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="exportStateBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800">
+              تصدير JSON
+            </button>
+            <label class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-bold text-zinc-200 hover:bg-zinc-800">
+              استيراد JSON
+              <input id="importStateInput" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
         </div>
 
-        <!-- القسم 1: الطلبات والفحص -->
-        <section id="admin-section-orders" class="space-y-5">
-          <!-- فحص دالة إرسال / حفظ الطلبات -->
-          <div class="space-y-3 rounded-2xl border border-crimson/40 bg-crimson/10 p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 class="text-sm font-black text-rose-200">فحص دالة إرسال / حفظ الطلبات (inspectOrderPipeline)</h4>
-                <p class="text-xs text-zinc-300">
-                  يتحقق بدقة هل الطلب يُحفظ في <code class="text-white">localStorage</code> فقط أم يحاول الإرسال إلى رابط خارجي / Google Drive ويبين النجاح أو الفشل.
-                </p>
-              </div>
-              <button type="button" onclick="inspectOrderPipeline()"
-                class="rounded-xl bg-crimson px-3.5 py-2 text-xs font-black text-white hover:bg-rosebrand transition">
-                فحص المسار الآن
-              </button>
-            </div>
-            <pre id="pipeline-diagnostic-output"
-              class="overflow-x-auto rounded-xl border border-zinc-800 bg-void p-3.5 text-[11px] leading-relaxed text-zinc-200">اضغط "فحص المسار الآن" أو أرسل طلباً لتأكيد مسار الحفظ والإرسال.</pre>
+        <div id="pipelineDiagnosticsBox" class="rounded-2xl border border-zinc-800 bg-[#0d0d11] p-4 text-xs text-zinc-300 space-y-1">
+          <div class="font-bold text-red-400">حالة المسار والمزامنة:</div>
+          <div id="pipelineStatusText">جاهز للفحص.</div>
+        </div>
+
+        <div id="ordersListContainer" class="space-y-3"></div>
+      </div>
+
+      <div id="tab-products" class="admin-tab-content hidden space-y-5">
+        <form id="addProductForm" class="grid grid-cols-1 gap-3 rounded-2xl border border-zinc-800 bg-[#16161b] p-4 sm:grid-cols-4">
+          <input
+            id="newProdName"
+            type="text"
+            required
+            placeholder="اسم الحذاء (مثال: Air Max 90)"
+            class="rounded-xl border border-zinc-700 bg-[#101014] px-3 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none sm:col-span-2"
+          />
+          <input
+            id="newProdPrice"
+            type="number"
+            min="0"
+            required
+            placeholder="السعر (د.ج)"
+            class="rounded-xl border border-zinc-700 bg-[#101014] px-3 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+          <input
+            id="newProdSizes"
+            type="text"
+            value="40,41,42,43,44"
+            placeholder="المقاسات (مثال: 40,41,42,43)"
+            class="rounded-xl border border-zinc-700 bg-[#101014] px-3 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+          <input
+            id="newProdImage"
+            type="url"
+            placeholder="رابط صورة الحذاء (اختياري)"
+            class="rounded-xl border border-zinc-700 bg-[#101014] px-3 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none sm:col-span-3"
+          />
+          <button type="submit" class="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-red-500">
+            + إضافة موديل
+          </button>
+        </form>
+
+        <div id="adminProductsList" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+      </div>
+
+      <div id="tab-settings" class="admin-tab-content hidden space-y-6">
+        <div class="rounded-2xl border border-zinc-800 bg-[#16161b] p-5 space-y-4">
+          <h4 class="text-sm font-extrabold text-white">رابط المزامنة المشترك للأجهزة الأخرى (Web App / Drive)</h4>
+          <p class="text-xs leading-relaxed text-zinc-400">
+            رابط <code class="text-red-400">/exec</code> الخاص بـ Google Apps Script لاستقبال الطلبات عبر <code class="text-zinc-200">POST</code> وحفظها في <code class="text-zinc-200">tuco_kicks_state.json</code> داخل Google Drive.
+          </p>
+          <input
+            id="syncEndpointInput"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full rounded-xl border border-zinc-700 bg-[#0e0e12] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+          />
+          <div class="flex flex-wrap gap-2">
+            <button id="saveSyncUrlBtn" type="button" class="rounded-xl bg-red-600 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-red-500">
+              حفظ الرابط المشترك
+            </button>
+            <button id="testGetSyncBtn" type="button" class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-xs font-bold text-zinc-200 hover:bg-zinc-800">
+              اختبار الجلب (GET)
+            </button>
           </div>
+          <p id="syncFeedbackText" class="text-xs font-semibold text-zinc-300"></p>
+        </div>
 
-          <!-- قائمة الطلبات + إخفاء/إظهار الطلبات + المزامنة + JSON -->
-          <div class="space-y-3 rounded-2xl border border-zinc-800 bg-panel p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 class="text-sm font-black text-white">
-                  الطلبات المسجلة (<span id="visible-orders-count">0</span> ظاهر • <span id="hidden-orders-count">0</span> مخفي)
-                </h4>
-              </div>
-
-              <div class="flex flex-wrap gap-2">
-                <button type="button" id="toggle-hidden-orders-btn" onclick="toggleShowHiddenOrders()"
-                  class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-crimson transition">
-                  إظهار الطلبات المخفية
-                </button>
-                <button type="button" onclick="fetchRemoteOrders(false)"
-                  class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-crimson transition">
-                  جلب طلبات الأجهزة الأخرى
-                </button>
-                <button type="button" onclick="exportStateJson()"
-                  class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-crimson transition">
-                  تصدير tuco_kicks_state.json
-                </button>
-                <label class="cursor-pointer rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:border-crimson transition">
-                  استيراد JSON
-                  <input type="file" accept=".json,application/json" onchange="importStateJson(event)" class="hidden" />
-                </label>
-              </div>
-            </div>
-
-            <div id="admin-orders-container" class="space-y-2.5 text-xs"></div>
+        <form id="changePinForm" class="rounded-2xl border border-zinc-800 bg-[#16161b] p-5 space-y-4">
+          <h4 class="text-sm font-extrabold text-white">تغيير رمز الدخول (PIN Code)</h4>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <input
+              id="currentPinInput"
+              type="password"
+              required
+              placeholder="رمز PIN الحالي"
+              class="rounded-xl border border-zinc-700 bg-[#0e0e12] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+            />
+            <input
+              id="newPinInput"
+              type="password"
+              minlength="4"
+              maxlength="8"
+              required
+              placeholder="رمز PIN الجديد (4 رموز على الأقل)"
+              class="rounded-xl border border-zinc-700 bg-[#0e0e12] px-3.5 py-2.5 text-sm text-white focus:border-red-500 focus:outline-none"
+            />
           </div>
-        </section>
-
-        <!-- القسم 2: إضافة الأحذية والصور والمقاسات -->
-        <section id="admin-section-shoes" class="hidden space-y-5">
-          <form onsubmit="addNewShoe(event)" class="space-y-4 rounded-2xl border border-zinc-800 bg-panel p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-black text-white">إضافة حذاء جديد مع ضغط الصورة عبر Canvas</h4>
-              <span class="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300">
-                التوصيل مجاني تلقائياً
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div>
-                <label class="mb-1 block text-xs font-bold text-zinc-300">اسم الحذاء</label>
-                <input id="new-shoe-name" type="text" required placeholder="مثال: Jordan 1 Retro Crimson"
-                  class="w-full rounded-xl border border-zinc-800 bg-void px-3.5 py-2 text-xs text-white outline-none focus:border-crimson" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-bold text-zinc-300">السعر (د.ج)</label>
-                <input id="new-shoe-price" type="number" required min="1" placeholder="9200"
-                  class="w-full rounded-xl border border-zinc-800 bg-void px-3.5 py-2 text-xs text-white outline-none focus:border-crimson" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-bold text-zinc-300">المقاسات المتوفرة (مفصولة بفاصلة)</label>
-                <input id="new-shoe-sizes" type="text" required value="39, 40, 41, 42, 43, 44"
-                  class="w-full rounded-xl border border-zinc-800 bg-void px-3.5 py-2 text-xs text-white outline-none focus:border-crimson" />
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-3 border-t border-zinc-800/80 pt-3 sm:flex-row sm:items-center sm:justify-between">
-              <div class="space-y-1">
-                <label class="block text-xs font-bold text-zinc-300">صورة الحذاء (ضغط تلقائي عبر HTML5 Canvas)</label>
-                <input id="new-shoe-image" type="file" accept="image/*" class="text-xs text-zinc-400" />
-                <p id="canvas-compression-info" class="text-[11px] text-zinc-400"></p>
-              </div>
-              <button type="submit"
-                class="rounded-xl bg-crimson px-5 py-2.5 text-xs font-black text-white hover:bg-rosebrand transition">
-                حفظ وإضافة الحذاء
-              </button>
-            </div>
-          </form>
-
-          <div class="space-y-3 rounded-2xl border border-zinc-800 bg-panel p-4">
-            <h4 class="text-sm font-black text-white">الأحذية المضافة (<span id="admin-shoes-count">0</span>)</h4>
-            <div id="admin-shoes-container" class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 lg:grid-cols-3"></div>
-          </div>
-        </section>
-
-        <!-- القسم 3: تغيير PIN والإعدادات -->
-        <section id="admin-section-security" class="hidden space-y-5">
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <!-- تغيير رمز PIN -->
-            <form onsubmit="updateAdminPin(event)" class="space-y-3 rounded-2xl border border-zinc-800 bg-panel p-4 sm:p-5">
-              <h4 class="text-sm font-black text-white">تغيير رمز الدخول (PIN Code)</h4>
-              <p class="text-xs text-zinc-400">أدخل الرمز الحالي ثم الرمز الجديد (4 رموز على الأقل).</p>
-              <div>
-                <label class="mb-1 block text-xs font-bold text-zinc-300">رمز PIN الحالي</label>
-                <input id="pin-current-input" type="password" required placeholder="••••"
-                  class="w-full rounded-xl border border-zinc-800 bg-void px-3.5 py-2 text-xs text-white outline-none focus:border-crimson" />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-bold text-zinc-300">رمز PIN الجديد</label>
-                <input id="pin-new-input" type="password" required minlength="4" placeholder="أدخل رمز PIN الجديد"
-                  class="w-full rounded-xl border border-zinc-800 bg-void px-3.5 py-2 text-xs text-white outline-none focus:border-crimson" />
-              </div>
-              <button type="submit"
-                class="rounded-xl bg-crimson px-4 py-2 text-xs font-black text-white hover:bg-rosebrand transition">
-                تحديث رمز PIN
-              </button>
-              <p id="pin-update-feedback" class="hidden text-xs font-bold"></p>
-            </form>
-
-            <!-- إعداد رابط المزامنة المشترك للأجهزة الأخرى -->
-            <div class="space-y-3 rounded-2xl border border-zinc-800 bg-panel p-4 sm:p-5">
-              <h4 class="text-sm font-black text-white">رابط المزامنة المشترك للأجهزة الأخرى (Web App / Drive)</h4>
-              <p class="text-xs text-zinc-400">
-                لظهور طلبات الزبائن من الأجهزة الأخرى في لوحة الأدمن، ضع رابط <code class="text-zinc-200">Google Apps Script</code> يقبل <code class="text-zinc-200">POST</code> ويرجع الطلبات عبر <code class="text-zinc-200">GET</code>.
-              </p>
-              <input id="shared-endpoint-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-                class="w-full rounded-xl border border-zinc-800 bg-void px-3.5 py-2 text-xs text-white placeholder-zinc-600 outline-none focus:border-crimson" />
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="saveSharedEndpoint()"
-                  class="rounded-xl bg-zinc-800 px-4 py-2 text-xs font-bold text-white hover:bg-zinc-700 transition">
-                  حفظ الرابط المشترك
-                </button>
-                <button type="button" onclick="fetchRemoteOrders(false)"
-                  class="rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-bold text-zinc-200 hover:border-crimson transition">
-                  اختبار الجلب (GET)
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- قالب Google Apps Script الجاهز لملف tuco_kicks_state.json -->
-          <div class="space-y-2.5 rounded-2xl border border-zinc-800 bg-panel p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-black text-white">قالب Google Apps Script لمزامنة tuco_kicks_state.json في Google Drive</h4>
-              <button type="button" onclick="copyAppsScriptTemplate()"
-                class="rounded-xl bg-zinc-800 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-zinc-700 transition">
-                نسخ كود Apps Script
-              </button>
-            </div>
-            <pre id="apps-script-template"
-              class="max-h-40 overflow-auto rounded-xl border border-zinc-800 bg-void p-3 text-[11px] leading-relaxed text-zinc-300">function doPost(e) {
-  const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-  const root = DriveApp.getRootFolder();
-  const files = root.getFilesByName('tuco_kicks_state.json');
-  let data = { orders: [], products: [] };
-  let file = null;
-
-  if (files.hasNext()) {
-    file = files.next();
-    data = JSON.parse(file.getBlob().getDataAsString() || '{}');
-    data.orders = Array.isArray(data.orders) ? data.orders : [];
-  }
-
-  if (payload.order) {
-    data.orders.unshift(payload.order);
-  }
-
-  const content = JSON.stringify(data, null, 2);
-  if (file) {
-    file.setContent(content);
-  } else {
-    root.createFile('tuco_kicks_state.json', content, MimeType.JSON);
-  }
-
-  return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, count: data.orders.length }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doGet() {
-  const root = DriveApp.getRootFolder();
-  const files = root.getFilesByName('tuco_kicks_state.json');
-  if (!files.hasNext()) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ orders: [] }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  return ContentService
-    .createTextOutput(files.next().getBlob().getDataAsString())
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
-          </div>
-        </section>
+          <button type="submit" class="rounded-xl bg-red-600 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-red-500">
+            تحديث رمز PIN
+          </button>
+          <p id="pinChangeFeedback" class="text-xs font-bold text-emerald-400"></p>
+        </form>
       </div>
     </div>
   </div>
 
   <script>
-    const DEFAULT_ADMIN_PIN = '1234';
-    const SHARED_ORDERS_CHANNEL = 'tuco_kicks_orders_bus_v4';
-    const STORAGE_KEYS = {
-      products: 'tuco_kicks_products_v4',
-      orders: 'tuco_kicks_orders_v4',
-      pin: 'tuco_kicks_pin_v4',
-      endpoint: 'tuco_kicks_endpoint_v4',
-      diagnostic: 'tuco_kicks_diagnostic_v4',
-    };
+    const DEFAULT_SYNC_ENDPOINT = "https://script.google.com/macros/s/AKfycbzG72yiVF4Zmlvaukcp-hXCPyRsGpY6vyAbNw619pa0eW_Rn18-ZoCoUWNJuMRb0h6z/exec";
 
-    // 69 ولاية مع التوصيل مجاني = 0 د.ج
-    const PROVINCES_69 = Array.from({ length: 69 }, (_, i) => ({
-      code: i + 1,
-      name: `ولاية ${i + 1}`,
-      shippingFee: 0,
-    }));
-
-    const INITIAL_SHOES = [
-      {
-        id: 'tk-shoe-1',
-        name: 'Air Max Crimson 97',
-        price: 8900,
-        sizes: ['40', '41', '42', '43', '44'],
-        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=70',
-      },
-      {
-        id: 'tk-shoe-2',
-        name: 'Street Court Obsidian Low',
-        price: 9400,
-        sizes: ['40', '41', '42', '43', '44', '45'],
-        image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=70',
-      },
-      {
-        id: 'tk-shoe-3',
-        name: 'Phantom Pulse Runner',
-        price: 7800,
-        sizes: ['39', '40', '41', '42', '43'],
-        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=70',
-      },
+    const WILAYAS_69 = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - إن صالح", "54 - إن قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة", "59 - أفلو", "60 - بريكة",
+      "61 - القنطرة", "62 - بئر العاتر", "63 - العريشة", "64 - قصر الشلالة", "65 - عين وسارة",
+      "66 - مسعد", "67 - قصر البخاري", "68 - العلمة", "69 - الأبيض سيدي الشيخ"
     ];
 
-    let appState = {
-      products: JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || 'null') || INITIAL_SHOES,
-      orders: JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || '[]'),
-      pin: localStorage.getItem(STORAGE_KEYS.pin) || DEFAULT_ADMIN_PIN,
-      endpoint: localStorage.getItem(STORAGE_KEYS.endpoint) || '',
-      diagnostic: JSON.parse(localStorage.getItem(STORAGE_KEYS.diagnostic) || 'null'),
-      cart: [],
-      selectedSizeByShoe: {},
-      showHiddenOrders: false,
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "tk-airmax-crimson",
+        name: "Air Max 90 Crimson Shadow",
+        price: 11500,
+        sizes: [40, 41, 42, 43, 44],
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "tk-jordan-obsidian",
+        name: "Jordan 1 Retro Charcoal Red",
+        price: 13800,
+        sizes: [41, 42, 43, 44, 45],
+        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        id: "tk-runner-noir",
+        name: "Street Runner Stealth Pro",
+        price: 9900,
+        sizes: [40, 41, 42, 43],
+        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      PRODUCTS: "tuco_kicks_products_v1",
+      ORDERS: "tuco_kicks_orders_v1",
+      HIDDEN_ORDERS: "tuco_kicks_hidden_orders_v1",
+      PIN: "tuco_kicks_admin_pin_v1",
+      SYNC_URL: "tuco_kicks_sync_url_v1"
     };
 
-    let ordersChannel = null;
+    let cart = [];
+    let showHiddenOrders = false;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
 
-    function showToast(msg) {
-      const box = document.getElementById('toast-notification');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => box.classList.add('hidden'), 3200);
-    }
-
-    function saveStateToStorage() {
-      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(appState.products));
-      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(appState.orders));
-      localStorage.setItem(STORAGE_KEYS.pin, appState.pin);
-      localStorage.setItem(STORAGE_KEYS.endpoint, appState.endpoint);
-      localStorage.setItem(STORAGE_KEYS.diagnostic, JSON.stringify(appState.diagnostic));
-    }
-
-    function mergeOrdersIntoState(incomingOrders) {
-      if (!Array.isArray(incomingOrders) || !incomingOrders.length) return false;
-      const mapById = new Map();
-      for (const existing of appState.orders) {
-        if (existing && existing.id) {
-          mapById.set(existing.id, existing);
+    function getProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(DEFAULT_PRODUCTS));
+          return [...DEFAULT_PRODUCTS];
         }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
+      } catch {
+        return [...DEFAULT_PRODUCTS];
       }
-      let addedNew = false;
-      for (const ord of incomingOrders) {
-        if (ord && ord.id && !mapById.has(ord.id)) {
-          mapById.set(ord.id, { hidden: false, ...ord });
-          addedNew = true;
-        }
+    }
+
+    function saveProducts(list) {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(list));
+    }
+
+    function getOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
       }
-      appState.orders = Array.from(mapById.values()).sort(
-        (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-      );
-      return addedNew;
     }
 
-    function initMultiTabAndCloudSync() {
-      if ('BroadcastChannel' in window) {
-        ordersChannel = new BroadcastChannel(SHARED_ORDERS_CHANNEL);
-        ordersChannel.onmessage = (event) => {
-          const payload = event.data || {};
-          if (payload.type === 'NEW_ORDER' && payload.order) {
-            if (mergeOrdersIntoState([payload.order])) {
-              saveStateToStorage();
-              renderAdminOrders();
-              showToast(`وصل طلب جديد (${payload.order.id})`);
-            }
-          }
-        };
+    function saveOrders(list) {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(list));
+    }
+
+    function getHiddenOrderIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HIDDEN_ORDERS);
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
       }
-
-      window.addEventListener('storage', (event) => {
-        if (event.key === STORAGE_KEYS.orders && event.newValue) {
-          try {
-            const parsed = JSON.parse(event.newValue);
-            if (mergeOrdersIntoState(parsed)) {
-              renderAdminOrders();
-            }
-          } catch (_) {}
-        }
-      });
-
-      setInterval(() => {
-        if (appState.endpoint) {
-          fetchRemoteOrders(true);
-        }
-      }, 15000);
     }
 
-    function populateProvincesDropdown() {
-      const select = document.getElementById('customer-province');
-      select.innerHTML = PROVINCES_69.map(
-        (prov) => `<option value="${prov.code}">${prov.code} - ${prov.name} (التوصيل مجاني)</option>`
-      ).join('');
+    function saveHiddenOrderIds(ids) {
+      localStorage.setItem(STORAGE_KEYS.HIDDEN_ORDERS, JSON.stringify([...new Set(ids)]));
     }
 
-    function selectShoeSize(shoeId, size) {
-      appState.selectedSizeByShoe[shoeId] = size;
-      renderStorefront();
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.PIN) || "1234";
     }
 
-    function renderStorefront() {
-      const grid = document.getElementById('shoes-grid');
-      const query = (document.getElementById('search-shoes-input')?.value || '').trim().toLowerCase();
-      const sizeFilter = document.getElementById('filter-size-select')?.value || 'ALL';
+    function getSyncEndpoint() {
+      const saved = (localStorage.getItem(STORAGE_KEYS.SYNC_URL) || "").trim();
+      return saved || DEFAULT_SYNC_ENDPOINT;
+    }
 
-      const filtered = appState.products.filter((shoe) => {
-        const matchesName = !query || shoe.name.toLowerCase().includes(query);
-        const matchesSize = sizeFilter === 'ALL' || (Array.isArray(shoe.sizes) && shoe.sizes.includes(sizeFilter));
+    function formatDzd(amount) {
+      return `${Number(amount || 0).toLocaleString("ar-DZ")} د.ج`;
+    }
+
+    function populateWilayas() {
+      const select = document.getElementById("customerWilaya");
+      select.innerHTML = WILAYAS_69.map((w) => `<option value="${w}">${w} (التوصيل مجاني)</option>`).join("");
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const meta = document.getElementById("catalogMeta");
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const selectedSize = document.getElementById("sizeFilter").value;
+      const products = getProducts();
+
+      const filtered = products.filter((p) => {
+        const matchesName = !query || p.name.toLowerCase().includes(query);
+        const matchesSize = selectedSize === "ALL" || (Array.isArray(p.sizes) && p.sizes.map(String).includes(selectedSize));
         return matchesName && matchesSize;
       });
 
-      document.getElementById('catalog-summary').textContent =
-        `يعرض ${filtered.length} من ${appState.products.length} موديل • التوصيل مجاني عبر 69 ولاية`;
+      meta.textContent = `يعرض ${filtered.length} من ${products.length} موديل • التوصيل مجاني عبر 69 ولاية`;
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-zinc-800 bg-panel p-8 text-center text-sm text-zinc-400">لا توجد موديلات مطابقة للبحث.</div>`;
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-zinc-800 bg-[#141418] p-8 text-center text-sm text-zinc-400">لا توجد موديلات مطابقة للبحث أو المقاس المحدد.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered
-        .map((shoe) => {
-          const chosenSize = appState.selectedSizeByShoe[shoe.id] || (shoe.sizes && shoe.sizes[0]) || '42';
-          return `
-            <article class="group overflow-hidden rounded-3xl border border-zinc-800/90 bg-panel flex flex-col justify-between transition hover:border-crimson/50">
-              <div class="relative h-52 overflow-hidden bg-zinc-900">
-                <img src="${shoe.image}" alt="${shoe.name}"
-                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/14141b/dc2626?text=tuco.kicks';"
-                  class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                <span class="absolute top-3 right-3 rounded-xl bg-void/90 px-3 py-1 text-xs font-black text-rose-300 backdrop-blur-xs">
-                  ${Number(shoe.price).toLocaleString()} د.ج
-                </span>
-                <span class="absolute top-3 left-3 rounded-xl bg-emerald-500/90 px-2.5 py-1 text-[11px] font-black text-zinc-950">
-                  التوصيل مجاني
+      grid.innerHTML = filtered.map((product) => {
+        const sizeOptions = (product.sizes || [41, 42, 43]).map((s) => `<option value="${s}">مقاس ${s}</option>`).join("");
+        return `
+          <article class="flex flex-col justify-between overflow-hidden rounded-3xl border border-zinc-800 bg-[#141418] transition hover:border-red-500/50">
+            <div>
+              <div class="relative h-52 w-full overflow-hidden bg-zinc-900">
+                <img
+                  src="${product.image || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80'}"
+                  alt="${product.name}"
+                  class="h-full w-full object-cover transition duration-300 hover:scale-105"
+                />
+                <span class="absolute top-3 right-3 rounded-full bg-red-600/95 px-3 py-1 text-[11px] font-extrabold text-white">
+                  توصيل مجاني • 69 ولاية
                 </span>
               </div>
-              <div class="p-4 space-y-3.5">
-                <h3 class="text-base font-extrabold text-white">${shoe.name}</h3>
-                <div class="flex flex-wrap gap-1.5">
-                  ${(shoe.sizes || ['42'])
-                    .map((sz) => {
-                      const active = sz === chosenSize;
-                      return `<button type="button" onclick="selectShoeSize('${shoe.id}', '${sz}')"
-                        class="rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                          active
-                            ? 'bg-crimson text-white'
-                            : 'border border-zinc-800 bg-void text-zinc-300 hover:border-zinc-600'
-                        }">${sz}</button>`;
-                    })
-                    .join('')}
+              <div class="p-5">
+                <h3 class="text-base font-extrabold text-white">${product.name}</h3>
+                <p class="mt-1 text-lg font-black text-red-500">${formatDzd(product.price)}</p>
+                <div class="mt-4">
+                  <label class="mb-1 block text-xs font-bold text-zinc-400">اختر المقاس</label>
+                  <select id="size-${product.id}" class="w-full rounded-xl border border-zinc-700 bg-[#0f0f13] px-3 py-2 text-xs font-bold text-white focus:border-red-500 focus:outline-none">
+                    ${sizeOptions}
+                  </select>
                 </div>
-                <button type="button" onclick="addShoeToCart('${shoe.id}')"
-                  class="w-full rounded-xl border border-zinc-700 bg-zinc-900 py-2.5 text-xs font-black text-white hover:border-crimson hover:text-rose-300 transition">
-                  أضف للسلة (مقاس ${chosenSize}) • التوصيل مجاني
-                </button>
               </div>
-            </article>`;
-        })
-        .join('');
+            </div>
+            <div class="px-5 pb-5">
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="w-full rounded-2xl bg-red-600 py-3 text-xs font-extrabold text-white transition hover:bg-red-500 active:scale-[0.98]"
+              >
+                إضافة إلى السلة
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function addShoeToCart(shoeId) {
-      const shoe = appState.products.find((item) => item.id === shoeId);
-      if (!shoe) return;
-      const size = appState.selectedSizeByShoe[shoeId] || (shoe.sizes && shoe.sizes[0]) || '42';
-      const existing = appState.cart.find((item) => item.id === shoeId && item.size === size);
+    function addToCart(productId) {
+      const product = getProducts().find((p) => p.id === productId);
+      if (!product) return;
+      const sizeSelect = document.getElementById(`size-${productId}`);
+      const size = sizeSelect ? sizeSelect.value : (product.sizes?.[0] || "42");
+      const existing = cart.find((item) => item.id === product.id && String(item.size) === String(size));
       if (existing) {
         existing.qty += 1;
       } else {
-        appState.cart.push({
-          id: shoe.id,
-          name: shoe.name,
-          price: Number(shoe.price),
-          size,
-          qty: 1,
+        cart.push({ id: product.id, name: product.name, price: product.price, size, qty: 1 });
+      }
+      updateCartUI();
+      openCartModal();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById("cartCountBadge").textContent = count;
+      document.getElementById("subtotalDisplay").textContent = formatDzd(subtotal);
+      document.getElementById("totalDisplay").textContent = formatDzd(subtotal);
+
+      const container = document.getElementById("cartItemsContainer");
+      if (!cart.length) {
+        container.innerHTML = `<div class="rounded-2xl border border-zinc-800 bg-[#17171c] p-5 text-center text-xs text-zinc-400">السلة فارغة حالياً. أضف حذاءً لبدء الطلب.</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#17171c] p-3.5">
+          <div>
+            <div class="text-sm font-extrabold text-white">${item.name}</div>
+            <div class="text-xs text-zinc-400">مقاس ${item.size} × ${item.qty} • <span class="text-emerald-400 font-bold">توصيل مجاني</span></div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-black text-red-400">${formatDzd(item.price * item.qty)}</span>
+            <button type="button" onclick="removeFromCart(${idx})" class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs font-bold text-zinc-300 hover:text-red-400">
+              حذف
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCartModal() {
+      const modal = document.getElementById("cartModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById("cartModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function pushOrderToCloud(order) {
+      const endpoint = getSyncEndpoint();
+      if (!endpoint) return { sent: false, reason: "no_endpoint" };
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "create_order", order })
         });
+        return { sent: true, endpoint };
+      } catch (err) {
+        return { sent: false, error: String(err) };
       }
-      renderCartDrawer();
-      toggleCartDrawer(true);
     }
 
-    function toggleCartDrawer(open) {
-      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
-      renderCartDrawer();
+    function fetchJsonp(url, timeoutMs = 9000) {
+      return new Promise((resolve, reject) => {
+        const callbackName = `tucoJsonpCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const script = document.createElement("script");
+        const separator = url.includes("?") ? "&" : "?";
+        script.src = `${url}${separator}callback=${callbackName}&_=${Date.now()}`;
+
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("انتهت مهلة الاتصال بالخادم (JSONP timeout)."));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[callbackName]; } catch { window[callbackName] = undefined; }
+        }
+
+        window[callbackName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("تعذر تحميل استجابة الجلب من رابط المزامنة."));
+        };
+
+        document.body.appendChild(script);
+      });
     }
 
-    function removeCartItem(index) {
-      appState.cart.splice(index, 1);
-      renderCartDrawer();
-    }
-
-    function renderCartDrawer() {
-      const listEl = document.getElementById('cart-items-list');
-      const totalQty = appState.cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cart-count').textContent = totalQty;
-
-      if (!appState.cart.length) {
-        listEl.innerHTML = `<div class="rounded-2xl border border-zinc-800 bg-panel p-4 text-center text-xs text-zinc-400">السلة فارغة حالياً.</div>`;
-      } else {
-        listEl.innerHTML = appState.cart
-          .map(
-            (item, idx) => `
-            <div class="flex items-center justify-between rounded-2xl border border-zinc-800 bg-panel p-3 text-xs">
-              <div>
-                <p class="font-extrabold text-white">${item.name}</p>
-                <p class="text-zinc-400">المقاس: ${item.size} • الكمية: ${item.qty}</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="font-black text-rose-300">${(item.price * item.qty).toLocaleString()} د.ج</span>
-                <button type="button" onclick="removeCartItem(${idx})"
-                  class="rounded-lg bg-zinc-900 px-2 py-1 text-[11px] font-bold text-red-400 hover:bg-red-500/20">
-                  حذف
-                </button>
-              </div>
-            </div>`
-          )
-          .join('');
-      }
-
-      const subtotal = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      document.getElementById('cart-subtotal-text').textContent = `${subtotal.toLocaleString()} د.ج`;
-      document.getElementById('cart-total-text').textContent = `${subtotal.toLocaleString()} د.ج`;
-    }
-
-    /**
-     * دالة إرسال / حفظ الطلبات:
-     * تحفظ الطلب في localStorage مع التوصيل مجاني (0 د.ج)، وتوثق بدقة هل تم الحفظ محلياً فقط
-     * أم تمت محاولة إرسال إلى رابط خارجي / Google Drive وهل نجح الإرسال أم فشل.
-     */
-    async function submitOrder(event) {
-      event.preventDefault();
-      const confirmBox = document.getElementById('order-confirmation-box');
-      const submitBtn = document.getElementById('submit-order-btn');
-      confirmBox.classList.remove('hidden');
-
-      if (!appState.cart.length) {
-        confirmBox.className = 'mt-4 rounded-2xl border border-red-500/40 bg-red-500/10 p-3.5 text-xs font-bold text-red-300';
-        confirmBox.textContent = 'أضف منتجاً واحداً على الأقل إلى السلة أولاً.';
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري إرسال الطلب...';
-
-      const provCode = Number(document.getElementById('customer-province').value || 1);
-      const province = PROVINCES_69.find((p) => p.code === provCode) || PROVINCES_69[0];
-      const subtotal = appState.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      const newOrder = {
-        id: 'TK-' + Date.now(),
-        createdAt: new Date().toISOString(),
-        hidden: false,
-        customer: {
-          name: document.getElementById('customer-name').value.trim(),
-          phone: document.getElementById('customer-phone').value.trim(),
-          wilaya: `${province.code} - ${province.name}`,
-          address: document.getElementById('customer-address').value.trim(),
-        },
-        items: [...appState.cart],
-        deliveryLabel: 'التوصيل مجاني',
-        deliveryFee: 0,
-        total: subtotal,
-        pipeline: {
-          savedInLocalStorage: true,
-          broadcastSent: false,
-          externalAttempted: false,
-          externalEndpoint: appState.endpoint || null,
-          externalSucceeded: false,
-          externalError: null,
-          mode: 'localStorage_only',
-        },
-      };
-
-      const savedOrder = await persistOrderRecord(newOrder);
-
-      appState.cart = [];
-      document.getElementById('order-checkout-form').reset();
-      renderCartDrawer();
-      renderAdminOrders();
-      inspectOrderPipeline();
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'تأكيد الطلب • التوصيل مجاني';
-
-      confirmBox.className = 'mt-4 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs text-emerald-200 space-y-1';
-      confirmBox.innerHTML = `
-        <p class="font-black">تم تأكيد الطلب (${savedOrder.id}) • التوصيل مجاني</p>
-        <p>${
-          savedOrder.pipeline.mode === 'localStorage_only'
-            ? 'المسار: محفوظ في localStorage على هذا الجهاز فقط (لا يوجد رابط خارجي/Google Drive مضبوط).'
-            : savedOrder.pipeline.externalSucceeded
-            ? 'المسار: تم الحفظ في localStorage وتم الإرسال الخارجي بنجاح.'
-            : 'المسار: تم الحفظ في localStorage، وفشل الإرسال الخارجي (' + savedOrder.pipeline.externalError + ').'
-        }</p>
-      `;
-    }
-
-    async function persistOrderRecord(order) {
-      mergeOrdersIntoState([order]);
-      order.pipeline.savedInLocalStorage = true;
-
-      if (ordersChannel) {
-        ordersChannel.postMessage({ type: 'NEW_ORDER', order });
-        order.pipeline.broadcastSent = true;
-      }
-
-      const endpoint = (appState.endpoint || '').trim();
+    async function pullOrdersFromCloud() {
+      const endpoint = getSyncEndpoint();
       if (!endpoint) {
-        order.pipeline.mode = 'localStorage_only';
-        order.pipeline.externalAttempted = false;
-        order.pipeline.externalSucceeded = false;
-        order.pipeline.externalError = 'لم يتم ضبط رابط خارجي أو Google Apps Script بعد';
-      } else {
-        order.pipeline.mode = 'external_endpoint';
-        order.pipeline.externalAttempted = true;
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              source: 'tuco.kicks',
-              stateFile: 'tuco_kicks_state.json',
-              order,
-            }),
-          });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+        return { ok: false, error: "لم يتم ضبط رابط المزامنة بعد." };
+      }
+      try {
+        const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.orders)) {
+            return { ok: true, orders: data.orders, via: "fetch" };
           }
-          order.pipeline.externalSucceeded = true;
-          order.pipeline.externalError = null;
-        } catch (err) {
-          order.pipeline.externalSucceeded = false;
-          order.pipeline.externalError = err && err.message ? err.message : 'فشل الاتصال بالرابط الخارجي';
         }
-      }
-
-      appState.diagnostic = {
-        inspectedAt: new Date().toISOString(),
-        orderId: order.id,
-        ...order.pipeline,
-      };
-
-      saveStateToStorage();
-      return order;
-    }
-
-    function inspectOrderPipeline() {
-      const out = document.getElementById('pipeline-diagnostic-output');
-      if (!out) return;
-
-      const endpoint = (appState.endpoint || '').trim();
-      const latest = appState.orders[0] || null;
-
-      let headline = '';
-      if (!endpoint) {
-        headline =
-          'النتيجة الدقيقة: الطلب يُحفظ في localStorage فقط ولا تتم محاولة إرسال إلى رابط خارجي أو Google Drive.\n' +
-          'لظهور طلبات الأجهزة الأخرى في لوحة الأدمن، أضف رابط Google Apps Script من قسم (3. تغيير PIN والإعدادات).';
-      } else if (latest && latest.pipeline && latest.pipeline.externalAttempted) {
-        headline = latest.pipeline.externalSucceeded
-          ? `النتيجة الدقيقة: تم الحفظ في localStorage وتم الإرسال الخارجي إلى (${endpoint}) بنجاح.`
-          : `النتيجة الدقيقة: تم الحفظ في localStorage، وحاول المتصفح الإرسال إلى (${endpoint}) لكنه فشل: ${latest.pipeline.externalError}.`;
-      } else {
-        headline = `النتيجة الدقيقة: تم ضبط رابط خارجي (${endpoint}). أرسل طلباً لتأكيد نجاح أو فشل الإرسال الخارجي.`;
-      }
-
-      const report = appState.diagnostic || {
-        inspectedAt: new Date().toISOString(),
-        localStorageOrdersCount: appState.orders.length,
-        externalEndpointConfigured: Boolean(endpoint),
-        externalEndpoint: endpoint || '(غير مضبوط)',
-      };
-
-      out.textContent = `${headline}\n\n${JSON.stringify(report, null, 2)}`;
-    }
-
-    async function fetchRemoteOrders(silent = false) {
-      const url = (appState.endpoint || '').trim();
-      if (!url) {
-        if (!silent) {
-          inspectOrderPipeline();
-          showToast('لا يوجد رابط خارجي مضبوط؛ يتم عرض الطلبات المحلية');
-        }
-        return;
+      } catch {
       }
 
       try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const remoteOrders = Array.isArray(data) ? data : Array.isArray(data.orders) ? data.orders : [];
-        const added = mergeOrdersIntoState(remoteOrders);
-        saveStateToStorage();
-        renderAdminOrders();
-        if (!silent) {
-          showToast(added ? 'تم جلب طلبات جديدة من المصدر المشترك' : 'تمت المزامنة بنجاح');
+        const jsonpData = await fetchJsonp(endpoint);
+        if (jsonpData && Array.isArray(jsonpData.orders)) {
+          return { ok: true, orders: jsonpData.orders, via: "jsonp" };
         }
+        return { ok: false, error: "الاستجابة لا تحتوي على قائمة الطلبات المتوقعة." };
       } catch (err) {
-        appState.diagnostic = {
-          inspectedAt: new Date().toISOString(),
-          remoteFetchFailed: true,
-          externalEndpoint: url,
-          error: err && err.message ? err.message : 'فشل جلب الطلبات من الرابط الخارجي',
-        };
-        saveStateToStorage();
-        inspectOrderPipeline();
-        if (!silent) {
-          showToast('تعذر الجلب من الرابط الخارجي؛ راجع الفحص');
-        }
+        return { ok: false, error: String(err.message || err) };
       }
     }
 
-    function saveSharedEndpoint() {
-      appState.endpoint = document.getElementById('shared-endpoint-input').value.trim();
-      saveStateToStorage();
-      inspectOrderPipeline();
-      showToast(appState.endpoint ? 'تم حفظ رابط المزامنة المشترك' : 'تم مسح رابط المزامنة');
-    }
-
-    function copyAppsScriptTemplate() {
-      const code = document.getElementById('apps-script-template').textContent;
-      const helper = document.createElement('textarea');
-      helper.value = code;
-      document.body.appendChild(helper);
-      helper.select();
-      document.execCommand('copy');
-      document.body.removeChild(helper);
-      showToast('تم نسخ كود Google Apps Script');
-    }
-
-    function toggleOrderHidden(orderId) {
-      const target = appState.orders.find((o) => o.id === orderId);
-      if (!target) return;
-      target.hidden = !target.hidden;
-      saveStateToStorage();
-      renderAdminOrders();
-      showToast(target.hidden ? 'تم إخفاء الطلب' : 'تم إظهار الطلب');
-    }
-
-    function toggleShowHiddenOrders() {
-      appState.showHiddenOrders = !appState.showHiddenOrders;
-      const btn = document.getElementById('toggle-hidden-orders-btn');
-      btn.textContent = appState.showHiddenOrders ? 'إخفاء الطلبات المؤرشفة' : 'إظهار الطلبات المخفية';
-      renderAdminOrders();
-    }
-
-    function renderAdminOrders() {
-      const container = document.getElementById('admin-orders-container');
-      const hiddenCount = appState.orders.filter((o) => Boolean(o.hidden)).length;
-      const visibleCount = appState.orders.length - hiddenCount;
-
-      document.getElementById('visible-orders-count').textContent = visibleCount;
-      document.getElementById('hidden-orders-count').textContent = hiddenCount;
-
-      const listToShow = appState.orders.filter((o) => appState.showHiddenOrders || !o.hidden);
-
-      if (!listToShow.length) {
-        container.innerHTML = `<p class="rounded-xl border border-zinc-800 bg-void p-4 text-zinc-400">لا توجد طلبات معروضة حالياً.</p>`;
+    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cart.length) {
+        alert("أضف منتجاً واحداً على الأقل إلى السلة قبل تأكيد الطلب.");
         return;
       }
 
-      container.innerHTML = listToShow
-        .map((ord) => {
-          const itemsSummary = (ord.items || []).map((i) => `${i.name} (${i.size} × ${i.qty})`).join('، ');
-          const isHidden = Boolean(ord.hidden);
-          return `
-            <div class="space-y-1.5 rounded-2xl border ${isHidden ? 'border-zinc-800/60 bg-void/60 opacity-75' : 'border-zinc-800 bg-void'} p-3.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-extrabold text-white">
-                <span>${ord.id} • ${ord.customer?.name || ''} (${ord.customer?.phone || ''}) ${isHidden ? '<span class="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] text-zinc-300">مخفي</span>' : ''}</span>
-                <div class="flex items-center gap-2">
-                  <span class="text-rose-300">${Number(ord.total || 0).toLocaleString()} د.ج • التوصيل مجاني</span>
-                  <button type="button" onclick="toggleOrderHidden('${ord.id}')"
-                    class="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-bold text-zinc-200 hover:border-crimson transition">
-                    ${isHidden ? 'إظهار' : 'إخفاء'}
-                  </button>
-                </div>
-              </div>
-              <p class="text-zinc-400">${ord.customer?.wilaya || ''} — ${ord.customer?.address || ''}</p>
-              <p class="text-zinc-300">الأحذية: ${itemsSummary}</p>
-              <p class="text-[11px] text-zinc-400">
-                المسار: <span class="font-bold text-rose-300">${ord.pipeline?.mode || 'localStorage_only'}</span>
-                ${ord.pipeline?.externalError ? ` • السبب: <span class="text-red-400">${ord.pipeline.externalError}</span>` : ''}
-              </p>
-            </div>`;
-        })
-        .join('');
-    }
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const order = {
+        id: `TK-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        customerName: document.getElementById("customerName").value.trim(),
+        customerPhone: document.getElementById("customerPhone").value.trim(),
+        wilaya: document.getElementById("customerWilaya").value,
+        address: document.getElementById("customerAddress").value.trim(),
+        note: document.getElementById("customerNote").value.trim(),
+        deliveryFee: 0,
+        deliveryLabel: "التوصيل مجاني",
+        subtotal,
+        total: subtotal,
+        items: [...cart]
+      };
 
-    // ضغط الصور تلقائياً عبر HTML5 Canvas
-    function compressShoeImage(file, maxWidth = 800, quality = 0.72) {
-      return new Promise((resolve) => {
-        if (!file) {
-          resolve('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=70');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            const info = document.getElementById('canvas-compression-info');
-            if (info) {
-              info.textContent = `تم ضغط الصورة عبر Canvas إلى ${canvas.width}×${canvas.height}`;
-            }
-            resolve(dataUrl);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+      const orders = getOrders();
+      orders.unshift(order);
+      saveOrders(orders);
 
-    async function addNewShoe(event) {
-      event.preventDefault();
-      const name = document.getElementById('new-shoe-name').value.trim();
-      const price = Number(document.getElementById('new-shoe-price').value);
-      const sizes = document
-        .getElementById('new-shoe-sizes')
-        .value.split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const file = document.getElementById('new-shoe-image').files[0];
+      const syncResult = await pushOrderToCloud(order);
 
-      const image = await compressShoeImage(file);
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      populateWilayas();
 
-      appState.products.unshift({
-        id: 'tk-shoe-' + Date.now(),
-        name,
-        price,
-        sizes: sizes.length ? sizes : ['42'],
-        image,
-      });
+      const box = document.getElementById("orderConfirmationBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="font-extrabold text-emerald-300">تم تأكيد الطلب (${order.id}) • التوصيل مجاني</div>
+        <div class="mt-1 text-xs text-emerald-100/90">
+          الولاية: <strong>${order.wilaya}</strong> • المجموع: <strong>${formatDzd(order.total)}</strong>
+        </div>
+        <div class="mt-1 text-xs text-emerald-200/80">
+          ${syncResult.sent ? "تم إرسال الطلب إلى السحابة (Google Drive) وحفظه محلياً." : "تم حفظ الطلب محلياً على هذا الجهاز."}
+        </div>
+      `;
+    });
 
-      saveStateToStorage();
-      renderStorefront();
-      renderAdminShoes();
-      event.target.reset();
-      document.getElementById('new-shoe-sizes').value = '39, 40, 41, 42, 43, 44';
-      showToast('تمت إضافة الحذاء بنجاح');
-    }
-
-    function removeShoeProduct(shoeId) {
-      appState.products = appState.products.filter((item) => item.id !== shoeId);
-      saveStateToStorage();
-      renderStorefront();
-      renderAdminShoes();
-      showToast('تم حذف الحذاء');
-    }
-
-    function renderAdminShoes() {
-      const container = document.getElementById('admin-shoes-container');
-      document.getElementById('admin-shoes-count').textContent = appState.products.length;
-
-      container.innerHTML = appState.products
-        .map(
-          (shoe) => `
-          <div class="rounded-2xl border border-zinc-800 bg-void p-3 flex flex-col justify-between gap-2.5">
-            <div class="flex items-center gap-3">
-              <img src="${shoe.image}" alt="${shoe.name}"
-                onerror="this.onerror=null;this.src='https://placehold.co/120x120/14141b/dc2626?text=TK';"
-                class="h-14 w-14 rounded-xl object-cover bg-zinc-900 shrink-0" />
-              <div class="min-w-0">
-                <p class="truncate font-extrabold text-white">${shoe.name}</p>
-                <p class="font-bold text-rose-300">${Number(shoe.price).toLocaleString()} د.ج • التوصيل مجاني</p>
-                <p class="text-[11px] text-zinc-400">مقاسات: ${(shoe.sizes || []).join(', ')}</p>
-              </div>
-            </div>
-            <button type="button" onclick="removeShoeProduct('${shoe.id}')"
-              class="w-full rounded-lg border border-red-500/30 bg-red-500/10 py-1.5 text-[11px] font-bold text-red-300 hover:bg-red-500/20 transition">
-              حذف الحذاء
-            </button>
-          </div>`
-        )
-        .join('');
-    }
-
-    function setAdminSection(sectionName) {
-      const sections = ['orders', 'shoes', 'security'];
-      for (const sec of sections) {
-        document.getElementById(`admin-section-${sec}`).classList.toggle('hidden', sec !== sectionName);
-        const tabBtn = document.getElementById(`admin-tab-${sec}`);
-        if (sec === sectionName) {
-          tabBtn.className = 'rounded-xl bg-crimson px-4 py-2.5 text-xs font-black text-white transition';
-        } else {
-          tabBtn.className = 'rounded-xl px-4 py-2.5 text-xs font-bold text-zinc-300 hover:text-white transition';
-        }
-      }
-    }
-
-    function updateAdminPin(event) {
-      event.preventDefault();
-      const currentPin = document.getElementById('pin-current-input').value.trim();
-      const nextPin = document.getElementById('pin-new-input').value.trim();
-      const msg = document.getElementById('pin-update-feedback');
-      msg.classList.remove('hidden');
-
-      if (currentPin !== appState.pin) {
-        msg.className = 'text-xs font-bold text-red-400';
-        msg.textContent = 'رمز PIN الحالي غير صحيح.';
+    document.getElementById("brandLogoBtn").addEventListener("click", () => {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openPinModal();
         return;
       }
-
-      if (nextPin.length < 4) {
-        msg.className = 'text-xs font-bold text-red-400';
-        msg.textContent = 'يجب أن يتكون رمز PIN الجديد من 4 رموز على الأقل.';
-        return;
-      }
-
-      appState.pin = nextPin;
-      document.getElementById('active-pin-hint').textContent = nextPin;
-      saveStateToStorage();
-      event.target.reset();
-      msg.className = 'text-xs font-bold text-emerald-400';
-      msg.textContent = 'تم تحديث رمز PIN بنجاح.';
-      showToast('تم تغيير رمز PIN');
-    }
-
-    // دخول سري إلى لوحة الأدمن بالضغط 5 مرات على اللوغو
-    let logoTapCounter = 0;
-    let logoTapTimeout = null;
-
-    function handleSecretLogoClick() {
-      logoTapCounter += 1;
-      clearTimeout(logoTapTimeout);
-
-      if (logoTapCounter >= 5) {
-        logoTapCounter = 0;
-        openAdminModal();
-        return;
-      }
-
-      logoTapTimeout = setTimeout(() => {
-        logoTapCounter = 0;
+      logoTapTimer = setTimeout(() => {
+        logoTapCount = 0;
       }, 1800);
+    });
+
+    function openPinModal() {
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("pinInput").value = "";
+      const modal = document.getElementById("pinModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("pinInput").focus();
     }
+
+    function closePinModal() {
+      const modal = document.getElementById("pinModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("cancelPinBtn").addEventListener("click", closePinModal);
+
+    document.getElementById("pinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === getAdminPin()) {
+        closePinModal();
+        openAdminModal();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    });
 
     function openAdminModal() {
-      const modal = document.getElementById('admin-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("syncEndpointInput").value = getSyncEndpoint();
+      renderOrdersAdmin();
+      renderProductsAdmin();
+      inspectOrderPipeline();
     }
 
-    function closeAdminModal() {
-      const modal = document.getElementById('admin-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+          b.className = "admin-tab-btn rounded-xl border border-zinc-800 bg-[#18181d] px-4 py-2 text-xs font-bold text-zinc-300 hover:bg-zinc-800";
+        });
+        btn.className = "admin-tab-btn rounded-xl bg-red-600 px-4 py-2 text-xs font-extrabold text-white";
+
+        document.querySelectorAll(".admin-tab-content").forEach((tab) => tab.classList.add("hidden"));
+        document.getElementById(`tab-${target}`).classList.remove("hidden");
+      });
+    });
+
+    function hideOrder(orderId) {
+      const hidden = getHiddenOrderIds();
+      hidden.push(orderId);
+      saveHiddenOrderIds(hidden);
+      renderOrdersAdmin();
     }
 
-    function verifyAdminPin() {
-      const enteredPin = document.getElementById('admin-pin-input').value.trim();
-      const errEl = document.getElementById('admin-pin-error');
-      if (enteredPin === appState.pin) {
-        errEl.classList.add('hidden');
-        document.getElementById('admin-pin-gate').classList.add('hidden');
-        document.getElementById('admin-dashboard-body').classList.remove('hidden');
-        document.getElementById('shared-endpoint-input').value = appState.endpoint;
-        setAdminSection('orders');
-        renderAdminOrders();
-        renderAdminShoes();
-        inspectOrderPipeline();
-      } else {
-        errEl.classList.remove('hidden');
+    function unhideOrder(orderId) {
+      const hidden = getHiddenOrderIds().filter((id) => id !== orderId);
+      saveHiddenOrderIds(hidden);
+      renderOrdersAdmin();
+    }
+
+    function renderOrdersAdmin() {
+      const container = document.getElementById("ordersListContainer");
+      const allOrders = getOrders();
+      const hiddenIds = new Set(getHiddenOrderIds());
+
+      const visibleOrders = allOrders.filter((o) => {
+        const isHidden = hiddenIds.has(o.id);
+        return showHiddenOrders ? true : !isHidden;
+      });
+
+      if (!visibleOrders.length) {
+        container.innerHTML = `<div class="rounded-2xl border border-zinc-800 bg-[#16161b] p-6 text-center text-xs text-zinc-400">لا توجد طلبات معروضة حالياً.</div>`;
+        return;
       }
+
+      container.innerHTML = visibleOrders.map((o) => {
+        const isHidden = hiddenIds.has(o.id);
+        const itemsText = (o.items || []).map((i) => `${i.name} (مقاس ${i.size} × ${i.qty})`).join("، ");
+        return `
+          <div class="rounded-2xl border ${isHidden ? 'border-zinc-800/60 bg-[#121216] opacity-75' : 'border-zinc-800 bg-[#16161b]'} p-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-black text-white">${o.id}</span>
+                  <span class="rounded-full bg-red-600/20 px-2.5 py-0.5 text-[11px] font-bold text-red-400">${o.wilaya || "ولاية غير محددة"}</span>
+                  <span class="rounded-full bg-emerald-950/70 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">التوصيل مجاني</span>
+                  ${isHidden ? `<span class="rounded-full bg-zinc-800 px-2.5 py-0.5 text-[11px] font-bold text-zinc-300">مخفي</span>` : ""}
+                </div>
+                <p class="mt-1.5 text-xs text-zinc-200">
+                  <strong>الزبون:</strong> ${o.customerName || "-"} • <strong>الهاتف:</strong> ${o.customerPhone || "-"}
+                </p>
+                <p class="mt-0.5 text-xs text-zinc-400"><strong>العنوان:</strong> ${o.address || "-"}</p>
+                <p class="mt-1 text-xs text-zinc-300"><strong>المنتجات:</strong> ${itemsText || "-"}</p>
+              </div>
+              <div class="text-left space-y-2">
+                <div class="text-sm font-black text-red-400">${formatDzd(o.total)}</div>
+                ${
+                  isHidden
+                    ? `<button type="button" onclick="unhideOrder('${o.id}')" class="rounded-xl border border-emerald-500/40 bg-emerald-950/40 px-3 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-900/50">إظهار الطلب</button>`
+                    : `<button type="button" onclick="hideOrder('${o.id}')" class="rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:bg-zinc-800">إخفاء الطلب</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    function exportStateJson() {
-      const payload = {
+    function inspectOrderPipeline() {
+      const orders = getOrders();
+      const hidden = getHiddenOrderIds();
+      const endpoint = getSyncEndpoint();
+      const statusEl = document.getElementById("pipelineStatusText");
+      statusEl.innerHTML = `
+        <div>• عدد الطلبات المحلية: <strong>${orders.length}</strong> (المخفية: <strong>${hidden.length}</strong>)</div>
+        <div>• رابط المزامنة السحابية: <span class="text-emerald-400 break-all">${endpoint || "غير مضبوط"}</span></div>
+        <div>• سياسة التوصيل: <strong class="text-red-400">التوصيل مجاني عبر 69 ولاية</strong></div>
+      `;
+    }
+
+    document.getElementById("inspectPipelineBtn").addEventListener("click", inspectOrderPipeline);
+
+    document.getElementById("toggleHiddenOrdersBtn").addEventListener("click", (e) => {
+      showHiddenOrders = !showHiddenOrders;
+      e.target.textContent = showHiddenOrders ? "إخفاء الطلبات المخفية" : "إظهار الطلبات المخفية";
+      renderOrdersAdmin();
+    });
+
+    document.getElementById("syncPullBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("pipelineStatusText");
+      statusEl.textContent = "جاري جلب الطلبات من الأجهزة الأخرى...";
+      const result = await pullOrdersFromCloud();
+      if (!result.ok) {
+        statusEl.innerHTML = `<span class="text-red-400 font-bold">تعذر الجلب التلقائي:</span> ${result.error}. يمكنك فتح رابط /exec مباشرة أو استيراد ملف tuco_kicks_state.json.`;
+        return;
+      }
+
+      const currentOrders = getOrders();
+      const mapById = new Map();
+      [...result.orders, ...currentOrders].forEach((order) => {
+        if (order && order.id) mapById.set(order.id, order);
+      });
+      const merged = Array.from(mapById.values()).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+      saveOrders(merged);
+      renderOrdersAdmin();
+      statusEl.innerHTML = `<span class="text-emerald-400 font-bold">تمت المزامنة بنجاح (${result.via})</span> — إجمالي الطلبات الآن: <strong>${merged.length}</strong>.`;
+    });
+
+    document.getElementById("exportStateBtn").addEventListener("click", () => {
+      const statePayload = {
         exportedAt: new Date().toISOString(),
-        deliveryPolicy: 'التوصيل مجاني (69 ولاية)',
-        products: appState.products,
-        orders: appState.orders,
-        diagnostic: appState.diagnostic,
+        orders: getOrders(),
+        hiddenOrderIds: getHiddenOrderIds(),
+        products: getProducts()
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(statePayload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'tuco_kicks_state.json';
-      link.click();
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tuco_kicks_state.json";
+      a.click();
       URL.revokeObjectURL(url);
-      showToast('تم تصدير tuco_kicks_state.json');
-    }
+    });
 
-    function importStateJson(event) {
-      const file = event.target.files[0];
+    document.getElementById("importStateInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(ev.target.result || '{}');
-          if (Array.isArray(parsed.products) && parsed.products.length) {
-            appState.products = parsed.products;
-          }
+          const parsed = JSON.parse(String(reader.result || "{}"));
           if (Array.isArray(parsed.orders)) {
-            mergeOrdersIntoState(parsed.orders);
+            const existing = getOrders();
+            const mapById = new Map();
+            [...parsed.orders, ...existing].forEach((o) => { if (o && o.id) mapById.set(o.id, o); });
+            saveOrders(Array.from(mapById.values()));
           }
-          saveStateToStorage();
-          renderStorefront();
-          renderAdminShoes();
-          renderAdminOrders();
-          showToast('تم استيراد بيانات JSON بنجاح');
-        } catch (_) {
-          showToast('تعذر قراءة ملف JSON');
+          if (Array.isArray(parsed.products) && parsed.products.length) {
+            saveProducts(parsed.products);
+            renderProducts();
+            renderProductsAdmin();
+          }
+          renderOrdersAdmin();
+          inspectOrderPipeline();
+          alert("تم استيراد بيانات الحالة بنجاح.");
+        } catch {
+          alert("ملف JSON غير صالح.");
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
+    });
+
+    function renderProductsAdmin() {
+      const list = getProducts();
+      const container = document.getElementById("adminProductsList");
+      container.innerHTML = list.map((p) => `
+        <div class="flex items-center justify-between gap-3 rounded-2xl border border-zinc-800 bg-[#16161b] p-3.5">
+          <div>
+            <div class="text-sm font-extrabold text-white">${p.name}</div>
+            <div class="text-xs text-zinc-400">${formatDzd(p.price)} • مقاسات: ${(p.sizes || []).join(", ")}</div>
+          </div>
+          <button type="button" onclick="deleteProduct('${p.id}')" class="rounded-xl border border-red-500/40 bg-red-950/30 px-3 py-1.5 text-xs font-bold text-red-300 hover:bg-red-900/40">
+            حذف
+          </button>
+        </div>
+      `).join("");
     }
 
-    document.getElementById('active-pin-hint').textContent = appState.pin;
-    populateProvincesDropdown();
-    initMultiTabAndCloudSync();
-    renderStorefront();
-    renderCartDrawer();
+    function deleteProduct(id) {
+      const updated = getProducts().filter((p) => p.id !== id);
+      saveProducts(updated);
+      renderProducts();
+      renderProductsAdmin();
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newProdName").value.trim();
+      const price = Number(document.getElementById("newProdPrice").value || 0);
+      const sizes = document.getElementById("newProdSizes").value
+        .split(",")
+        .map((s) => Number(s.trim()))
+        .filter((n) => !Number.isNaN(n) && n > 0);
+      const image = document.getElementById("newProdImage").value.trim();
+
+      const products = getProducts();
+      products.unshift({
+        id: `tk-${Date.now()}`,
+        name,
+        price,
+        sizes: sizes.length ? sizes : [41, 42, 43],
+        image: image || "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+      });
+      saveProducts(products);
+      renderProducts();
+      renderProductsAdmin();
+      e.target.reset();
+      document.getElementById("newProdSizes").value = "40,41,42,43,44";
+    });
+
+    document.getElementById("saveSyncUrlBtn").addEventListener("click", () => {
+      const url = document.getElementById("syncEndpointInput").value.trim();
+      localStorage.setItem(STORAGE_KEYS.SYNC_URL, url);
+      document.getElementById("syncFeedbackText").innerHTML = `<span class="text-emerald-400">تم حفظ الرابط المشترك بنجاح.</span>`;
+      inspectOrderPipeline();
+    });
+
+    document.getElementById("testGetSyncBtn").addEventListener("click", async () => {
+      const url = document.getElementById("syncEndpointInput").value.trim();
+      localStorage.setItem(STORAGE_KEYS.SYNC_URL, url);
+      const feedback = document.getElementById("syncFeedbackText");
+      feedback.textContent = "جاري اختبار الجلب...";
+      const res = await pullOrdersFromCloud();
+      if (res.ok) {
+        feedback.innerHTML = `<span class="text-emerald-400">نجح اختبار الجلب (${res.via}) — عدد الطلبات السحابية: ${res.orders.length}.</span>`;
+      } else {
+        feedback.innerHTML = `<span class="text-red-400">تنبيه أثناء الاختبار: ${res.error}</span>`;
+      }
+    });
+
+    document.getElementById("changePinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const currentPin = document.getElementById("currentPinInput").value.trim();
+      const newPin = document.getElementById("newPinInput").value.trim();
+      const feedback = document.getElementById("pinChangeFeedback");
+      if (currentPin !== getAdminPin()) {
+        feedback.className = "text-xs font-bold text-red-400";
+        feedback.textContent = "رمز PIN الحالي غير صحيح.";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.PIN, newPin);
+      feedback.className = "text-xs font-bold text-emerald-400";
+      feedback.textContent = "تم تحديث رمز PIN بنجاح.";
+      e.target.reset();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", openCartModal);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCartModal);
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("sizeFilter").addEventListener("change", renderProducts);
+
+    populateWilayas();
+    renderProducts();
+    updateCartUI();
   </script>
 </body>
 </html>
